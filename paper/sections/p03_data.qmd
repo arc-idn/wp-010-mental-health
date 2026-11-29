@@ -1,0 +1,65 @@
+# Data {#sec-data}
+
+## Source and sample design {#sec-data-source}
+
+**The paper draws on two BPJS Kesehatan Sample Data files, the mental-health thematic cohort for analysis and the regular household sample for comparison.** The sample data record BPJS Kesehatan members, primary-care claims and hospital claims. The research release includes the national weight PSTV15 for projecting the sample to all members [@fatimah2025]. The *thematic cohort* "mental" contains `r N$n_members$text` sampled members. The thematic cohort is an enriched draw of people with a mental-health indication and includes member records and all claims from 2015 to 2024. The *regular sample*, the scheme's continuous household sample released for general use, covers `r N$reg_indiv$text` members in `r N$reg_hh$text` households. The regular sample provides the general JKN population for comparison with patients, served-rate denominators and a trend unaffected by the cohort draw (@sec-data-design). The analysis reconstructs the cohort from raw sample-data rows and uses individual member and claim records to tabulate patients, visits and cost.
+
+## Cohort and case definition {#sec-data-cohort}
+
+**The analysis cohort is `r N$n_cohort$text` sampled patients with at least one claim coded as a mental disorder in primary care or in hospital.** A *mental-health visit* is a hospital claim with an ICD-10 chapter F code (F00-F99) in the admission, primary or secondary diagnosis, a claim at a psychiatric clinic, or a primary-care claim with an F code. The analysis covers 2015 to 2024, excluding the `r N$n_claims2025$text` hospital claims dated 2025 in the file. @tbl-cohort shows the flow from sampled members to the analysis cohort. The most severe diagnostic group recorded across a patient's visits determines assignment to one of nine groups. The order is schizophrenia and psychosis, bipolar disorder, substance use, mood and depression, anxiety and stress, organic disorders and dementia, behavioural and personality disorders, developmental and child disorders, and other F codes (@sec-methods).
+
+```{r}
+#| label: tbl-cohort
+#| tbl-cap: "Flow from the sampled members of the thematic cohort to the analysis cohort"
+t_cohort()
+```
+
+*Note.* Raw sample numbers, not weighted. FKRTL, hospital. FKTP, primary care. *Source:* BPJS Kesehatan Sample Data, thematic mental-health cohort, 2015-2024.
+
+## What the design check found {#sec-data-design}
+
+**The thematic cohort over-represents recent years, so the cohort trend is an artefact of the draw and only the regular sample gives a trend.** The enriched individual draw included one patient per household (1.00 members per household against `r N$reg_per_hh$text` in the regular sample) and was seeded in `r N$seed_year$text`. Only `r N$overlap$text` of cohort members also appear in the regular sample (@tbl-design). Members who left JKN or died before the seed year do not appear in the cohort. Members appear to accrue as the cohort approaches the seed year. For 2015, @fig-design shows a weighted `r N$cohort15$text` hospital patients in the cohort against `r N$reg15$text` in the regular sample, a ratio of `r N$ratio15$text`. In 2024, the cohort has `r N$cohort24$text` against `r N$reg24$text` in the regular sample, a ratio of `r N$ratio24$text`. The analysis therefore uses the cohort to describe the structure of care among patients (pathways, continuity, cost and inequality within the cohort). The analysis compares the cohort with the regular sample to interpret levels and trends.
+
+```{r}
+#| label: tbl-design
+#| tbl-cap: "Diagnostics of the sample design: thematic cohort and regular sample"
+t_design()
+```
+
+*Note.* Cohort, enriched individual draw seeded in the year shown. Regular sample, household sample. *Source:* BPJS Kesehatan Sample Data, 2015-2024, and this study.
+
+```{r}
+#| label: fig-design
+#| fig-cap: "**The thematic cohort and the regular sample diverge from 2017, and the cohort overstates the number of patients in the years after the seed year.** Weighted patients with a mental-health claim in a hospital in each year, in the thematic cohort and in the regular household sample. The shaded band marks the seed year of the cohort and the years after it. Companion: @tbl-comp-design. Source: BPJS Kesehatan Sample Data, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_design()
+```
+
+## What a mental-health visit is in the claims {#sec-data-typology}
+
+**Most hospital visits coded as mental-health visits are routine control visits with an administrative primary diagnosis, so visit counts partly reflect coding.** In hospital claims, the admission diagnosis (FKL15A) records the clinical diagnosis, such as F20 for schizophrenia. On control visits, the primary diagnosis (FKL17A) is most often Z09, the administrative code for follow-up. A visit counts as a mental-health visit if an F code appears in any diagnosis field or the visit occurs at a psychiatric clinic. @tbl-typology divides the `r N$typ_total$text` weighted visits into four types. The weighted visits comprised control or maintenance (F on admission, primary Z09, `r N$typ_ctl$text`), secondary-F-only visits (`r N$typ_sec$text`), active therapy (F primary, for example psychotherapy, `r N$typ_act$text`), and psychiatric-clinic visits without an F code (`r N$typ_poli$text`). The mix of visit types changes (@fig-typology). The shifts between 2017 and 2019 more probably reflect a change in coding or data structure than a change in clinical practice. The active therapy share is therefore as much about coding as about care intensity and should not be read as a quality measure.
+
+```{r}
+#| label: tbl-typology
+#| tbl-cap: "Types of mental-health hospital visit by the code that qualifies them"
+t_typology()
+```
+
+*Note.* Weighted hospital (FKRTL) visits, 2015-2024. Active therapy, F code as primary diagnosis. Control or maintenance, F code as admission diagnosis and Z09 as primary diagnosis. Secondary comorbidity, F code in the secondary list only. Psychiatric clinic, visit at a psychiatric clinic without an F code. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024, and this study.
+
+```{r}
+#| label: fig-typology
+#| fig-cap: "**The share of hospital visit types changes between 2017 and 2019, a pattern that suggests a change in coding.** Weighted hospital visits by type, as a share of the year. The dashed box marks 2017-2019. Companion: @tbl-comp-typology. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_typology()
+```
+
+## Definitions and measures {#sec-data-measures}
+
+**Each measure has one unit of analysis, named in each table and figure.** A *patient* is a unique person, counted once. Patients are the unit for counts of patients served, demography, geography, mortality, cost concentration and equity. A *visit* or *claim* is one service, so one patient can contribute multiple visits. Visits are the unit for utilisation, typology, referral and cost. A *discharge* is one inpatient episode. Discharges are the unit for length of stay, follow-up and readmission. A patient counts as *served in a year* with at least one mental-health claim in the year and as *new* in the year of the first claim. The year 2015 is left-censored, so new patients in 2015 are overstated and excluded from the figures. Cost uses the *verified amount* of the hospital claim (variable FKL48) in rupiah and excludes the billed amount (FKL47). The post-discharge follow-up indicator uses the HEDIS definition from the U.S. National Committee for Quality Assurance and measures the proportion of discharges followed by an outpatient mental-health contact within 7 and 30 days [@ncqa2024]. The indicator covers inpatient episodes with a mental disorder as the admission or primary diagnosis (`r N$fuh_n_strict$text` episodes). The indicator excludes physical admissions with only a secondary F code because such admissions would dilute the measure.
+
+## What the data checks found {#sec-data-checks}
+
+**The tables agree with an earlier calculation of the same data, and the checks identified six limits discussed where relevant.** The checks compared tables from raw rows with the earlier calculation's `r N$n_obj$text` summary tables for the same data. For the billed amount (FKL47) summed in the earlier calculation, `r N$par47_same$text` tables are identical. After sorting, `r N$par47_sorted$text` tables are identical because the earlier calculation returned rows in no fixed order. The `r N$par47_diff$text` remaining table differs in the shares of patients with each physical condition because the denominator now covers patients whose hospital claims were scanned (@sec-methods). For the verified amount (FKL48) used in the analysis, `r N$par_same$text` tables are identical, and `r N$par_sorted$text` tables are identical after sorting. The `r N$par_diff$text` remaining tables differ as intended, namely the comorbidity table and seven cost tables. The first two limits are (1) the cohort draw (@sec-data-design) and (2) the break in F-code coding from 2017 to 2019 (@sec-data-typology). The referral link between primary care and hospital (FKP02) is recorded only in 2018 to 2023 (3). The year of death (PSTV18) is recorded only in 2023 and 2024 (4), so mortality in claims covers two years. External-cause codes for self-harm (X60-X84) appear in only `r N$selfharm$text` hospital claims (5), so self-harm cannot be analysed. JKN membership counts are the denominators for rates per 100,000 members (6). BPJS Kesehatan and the national social security council (DJSN) publish the year-end totals, but the sample data exclude the totals.

@@ -1,0 +1,108 @@
+---
+title: "Mental disorders in Indonesia's National Health Insurance, 2015-2024"
+subtitle: "Who is served, where they are treated, what follows discharge, what it costs and who is missing"
+author: "ARC Research Center, Mental Health"
+date: "2026-11-26"
+date-format: "D MMMM YYYY"
+pagetitle: "Mental disorders in Indonesia's National Health Insurance, 2015-2024 | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+MNT-B-02  Mental disorders in Indonesia's National Health Insurance (JKN), 2015-2024, thematic cohort  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open MNT-B-02.Rproj (in the parent folder) in RStudio.
+  2. Open this file, analysis/Mental_Health_JKN_Analysis.qmd, and press Render (or run quarto render Mental_Health_JKN_Analysis.qmd in the
+     analysis folder). Output: analysis/Mental_Health_JKN_Analysis.html. The numbers behind every exhibit go to analysis/outputs/tables/,
+     one workbook of them to analysis/outputs/MNT-B-02_report_tables.xlsx, and the register of every number in the text to
+     analysis/outputs/_numbers.csv. The render reads the raw sample files of the Dataverse in place (read only, through ONE variable,
+     ARC_DATAVERSE; default $ARC_DATAVERSE), cleans them and computes every table itself: no database and no password. It takes
+     about 15 to 30 minutes and up to 16 GB of memory.
+
+FLOW
+  Dataverse: Nesting/Mental (member, FKRTL, FKTP) and Nesting/Reguler (member, FKRTL)    raw sample files
+  R/00_extract.R   read the files, keep the columns used (no decisions)
+  R/01_clean.R     case definition, visit universe, patient table; the decisions D1 to D9 are listed at the top of the file
+  R/02_tables.R    every number of the analysis as list A (the SQL statements of the earlier engine rewritten in R)
+  R/04_setup.R     packages, options, ARC style (R/arc_style.R)
+  R/05_objects.R   builds list A, English labels
+  R/06_house.R     palette and helpers of the exhibits; R/arc_equity.R concentration index
+  R/07_text_helpers.R, R/08_numbers.R   number register of the text, derived objects
+  R/09_figures.R, R/10_exhibit_tables.R   every figure and every table
+  sections/*.qmd   the chapters of the paper
+  references.bib, R/apa.csl   the sources and their style
+  R/03_check_bundle.R   optional parity check against the bundle of the earlier engine (analysis/mental_jkn_aggregates.rds)
+  outputs/         everything the render writes
+==============================================================================
+-->
+```
+
+```{r}
+#| label: setup
+#| include: false
+# Setup of the render: stops unless the render runs in the analysis folder (Quarto runs the chunks of a document in the folder of the
+# document), then runs the steps of the paper in order. Reads the raw sample files through R/00_extract.R and data/; writes outputs/.
+stopifnot(file.exists("Mental_Health_JKN_Analysis.qmd"))
+source(file.path("R", "04_setup.R"))          # step 4: packages, options, ARC style
+source(file.path("R", "05_objects.R"))        # step 5: list A from the raw files, English labels
+source(file.path("R", "06_house.R"))          # step 6: centre palette, chart theme, helpers of the exhibits
+source(file.path("R", "07_text_helpers.R"))   # step 7: number register, table helper, run information
+source(file.path("R", "arc_equity.R"))        # concentration index (locked ARC method)
+source(file.path("R", "08_numbers.R"))        # step 8: derived objects and every number quoted in the text, registered once
+source(file.path("R", "09_figures.R"))        # step 9: figures
+source(file.path("R", "10_exhibit_tables.R")) # step 10: tables
+source(file.path("R", "11_export_workbook.R"))# step 11: companion workbook
+knitr::opts_chunk$set(dev = "svglite", fig.ext = "svg", fig.align = "center", out.width = "100%")   # vector figures
+```
+
+::: {.edition-line}
+**Edition 5, 26 November 2026.**
+
+**Author and analysis:** ARC Research Center, Mental Health.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** Mental disorders cause `r N$gbd_pct$text` of the world's disability-adjusted life years. Indonesia's 2018 national survey found depression in `r N$rs_dep$text` of people aged 15 years and older and schizophrenia or psychosis in `r N$rs_psy$text` per 1,000 households. The national health insurance scheme, *Jaminan Kesehatan Nasional* (JKN), pays for most mental-health services. Little is known from JKN claims about how many people with a mental disorder the scheme serves, the profile of the patients, treatment settings, care after hospital discharge, costs and differences in access between members. The paper describes mental disorders in JKN claims from 2015 to 2024. Seven questions cover the number of patients served over time, patient characteristics, the care pathway, continuity after discharge, physical illness and mortality, cost, and inequality.
+
+**Methods.** The analysis used the thematic mental-health cohort of the BPJS Kesehatan Sample Data, weighted to national projections, with the regular household sample for comparison. A case was a member with at least one primary-care or hospital claim coded ICD-10 F00-F99. The case definition identified `r N$n_cohort$text` patients among `r N$n_members$text` sampled members. Measures included patients served and new patients per 100,000 members, diagnostic groups, use of primary and hospital care, length of stay and referral. The analysis also described outpatient follow-up within 7 and 30 days of discharge, readmission, physical conditions recorded in hospital claims, crude mortality and hospital cost based on the verified amount. The analysis used a representation index, a chi-square test with Cramér's V and a concentration index to describe inequality by membership segment, island and province. The descriptive analysis compares the tables with the framework's hypotheses.
+
+**Findings.** The cohort projects `r N$prev24$text` patients served in 2024, or `r N$prev_rate24$text` per 100,000 members, but the 2023 draw overstates recent years, with a 2024 hospital-patient count `r N$ratio24$text` times the regular sample's. The stable cohort remains flat, while the regular sample shows `r N$reg_fold$text`-fold growth in hospital patients from 2015 to 2024. Claims record `r N$gap_dep_cover$text` of the people with depression implied by the national survey. Schizophrenia and psychosis are the most severe diagnosis for `r N$scz_share$text` of patients, and `r N$poly_share$text` have more than one kind of disorder. Women (`r N$fem_pat$text`), people under 18 (`r N$u18_pat$text`), self-paying members (`r N$pbpu_pat$text`) and residents of Java (`r N$java_pat$text`) are over-represented. Hospital outpatient clinics account for `r N$out_share24$text` of visits, and claims record only primary-care contact for `r N$cov_fktp$text` of patients. Stays for schizophrenia and psychosis last a mean of `r N$los_scz$text` days. An outpatient contact follows `r N$fuh30$text` of discharges within 30 days, and readmission within 90 days is `r N$readm_fu$text` after discharges with a contact and `r N$readm_nofu$text` after discharges without. Claims record a physical condition for `r N$comorbid_any$text` of patients with a hospital claim, and physical-health claims cost `r N$phys_ratio$text` times as much as mental-health claims. Crude two-year mortality is `r N$mort_crude$text`. Hospital claims cost IDR `r N$cost_total$text` billion over the period, with `r N$cost_scz_share$text` for schizophrenia and psychosis and `r N$pareto_1$text` for the most expensive 1% of patients. The served rate is `r N$ses_pbpu$text` per 1,000 self-paying members against `r N$ses_apbn$text` among centrally subsidised members (concentration index `r N$ci_served$text`), while the served rate is `r N$isl_mp$text` per 100,000 members in Maluku-Papua against `r N$isl_java$text` in Java.
+
+**Interpretation.** **JKN claims describe a young, chronically ill population treated mainly in hospital outpatient clinics, and the claims cannot show who needs care and is missing.** The cohort draw overstates levels and trends, so estimates should come from the regular sample. The gap relative to the community prevalence of depression is very large. Outpatient contact after discharge is incomplete and has fallen. Physical care for patients with a mental disorder costs more than mental-health care, and access is lower for centrally subsidised members and in Maluku-Papua. Recorded comorbidity, mortality and follow-up are lower bounds because claims hold no contact outside the scheme. Linking claims to dispensing, death records, a community survey and district-level service supply would allow monitoring of follow-up, the treatment gap and access.
+
+**Keywords:** mental disorders; schizophrenia; depression; national health insurance; claims data; treatment gap; follow-up after discharge; health inequality; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix.qmd >}}
+
+```{r}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion workbooks
+# (outputs/tables_mental_jkn.xlsx and outputs/MNT-B-02_report_tables.xlsx).
+write_numbers()
+write_workbook()
+```

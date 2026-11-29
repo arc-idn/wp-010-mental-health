@@ -1,0 +1,46 @@
+# Methods {#sec-methods}
+
+## Units, weights and denominators {#sec-methods-units}
+
+**All national figures are weighted projections of sample counts, and every table names the counting unit.** Weighted counts of patients, visits and discharges use PSTV15, the national weight on the claim row. A patient's weight is the largest PSTV15 among the patient's recorded visits. Sample (raw) counts appear beside weighted counts where sample size matters. Rates per 100,000 members divide weighted patients by weighted members. Annual rates in @sec-rq1 use year-end JKN membership totals published by BPJS Kesehatan and the national social security council (DJSN). Rates by province, island and membership segment use members of the regular sample, one record per member from the latest member row. The numerator for rates by province, island and segment counts patients ever served in 2015 to 2024. With the regular sample as the denominator, the cumulative served rates cannot be compared with an annual rate for the whole country.
+
+## Outcomes {#sec-methods-outcomes}
+
+**The research questions draw on outcomes from the same patient and visit tables.** RQ1 uses patients served per year and new patients per year per 100,000 JKN members and compares patients served in 2024 with national survey prevalence of depression and psychosis. RQ2 examines the distribution of patients by diagnostic group, sex, age, membership segment, class of care and island in the cohort and the general population. RQ2 also examines the number of different diagnostic groups per patient and the age and sex structure. RQ3 examines visits by level of care and hospital type, mean visits per patient, length of stay (discharge date minus admission date, 0 to 365 days) and emergency visits. RQ3 also examines the share of hospital visits referred from primary care, the type and reach of referrals, and whether the district of residence matches the district of the registered facility. RQ4 uses the proportion of discharges followed by an outpatient mental-health contact within 7 and 30 days. RQ4 also examines gaps between outpatient visits (over 180 days counts as disengagement) and readmission for a psychiatric reason within 30 and 90 days. RQ5 uses seven physical conditions identified in the admission diagnosis of every hospital claim for each patient, the ratio of physical to mental-health visits, and deaths in hospital. RQ5 also uses crude two-year mortality recorded in the membership file. RQ6 uses the verified amount of hospital claims (@sec-methods-cost), and RQ7 uses the equity measures in @sec-methods-equity.
+
+## Cost {#sec-methods-cost}
+
+**Cost uses the verified amount of hospital claims in rupiah, so primary-care capitation and drugs bought outside claims are excluded.** The analysis uses FKL48, the amount BPJS Kesehatan verifies, for hospital claims with an amount above zero. Using the verified amount instead of the billed amount (FKL47) changes the total by 0.07%. The analysis reports weighted cost in IDR billion, broken down by outpatient and inpatient claims, diagnostic groups and INA-CBG groups. The concentration of cost is the share of total cost for the 1%, 5%, 10% and 20% of patients with the highest cost. Capitation pays for primary-care visits, so primary-care visits have no claim amount.
+
+## Equity measures {#sec-methods-equity}
+
+**All three measures of inequality use the general JKN population of the regular sample as the reference.** A group's *representation index* is the group's share among patients divided by the group's share in the general population. A value below 1 indicates under-representation of the group among patients. The *served rate* is the number of patients ever served per 1,000 or 100,000 members of the group. A chi-square test on sample counts compares the distributions of patients and the general population. With samples of this size, every difference is significant, so Cramér's V (the effect size of the test, from 0 to 1) is reported instead of the test statistic. A *concentration index* summarises the gradient of the served rate across the five membership segments, ordered from poorest to richest (centrally subsidised members, regionally subsidised members, self-paying informal members, wage earners, non-workers). A positive value means that served patients are concentrated in the better-off segments [@wagstaff1991]. The scheme's membership class determines the order and serves as the claims-based proxy for income. Claims cannot provide a household-wealth index.
+
+## Inference and assumptions {#sec-methods-assumptions}
+
+**The descriptive analysis reports no confidence intervals or models, and @tbl-assumptions lists the assumptions behind the figures.** The weights yield national projections, but the cohort design (@sec-data-design) prevents interpreting cohort levels and trends as estimates of national numbers. Comparison with the regular sample shows the size of the difference. The analysis tests the hypotheses of @sec-framework by comparing the tables with each hypothesis's predictions.
+
+```{r}
+#| label: tbl-assumptions
+#| tbl-cap: "Assumptions that shape the numbers, and what follows if one is wrong"
+tab(data.frame(
+  Assumption = c("A mental-health claim is any F code in any diagnosis field of a hospital claim, a psychiatric clinic, or an F code in primary care",
+                 "Patients are weighted with the largest PSTV15 among their visits",
+                 "Mean visits per patient are truncated to whole numbers",
+                 "Physical conditions and cost are taken from hospital claims only",
+                 "The membership counts that divide the annual rates are published year-end totals",
+                 "The benchmark for psychosis converts a household rate to a rate per person",
+                 "The membership segment orders members by income",
+                 "Mortality is crude, covers 2023 and 2024 and records deaths known to the scheme",
+                 "Follow-up is an outpatient contact that appears in claims"),
+  `Where it matters` = c("Served numbers and every table", "Every weighted count", "Mean visits, @tbl-visit-rate and @tbl-eq-seg", "RQ5 and RQ6",
+                         "Rates per 100,000 members, @tbl-epi and @fig-epi-rate", "@tbl-gap", "RQ7", "@tbl-mort-group", "RQ4"),
+  `If the assumption is wrong` = c("Served numbers are too high where an F code is only mentioned, for example as a secondary diagnosis",
+                       "Totals move; shares within the cohort change little", "Means are too low by up to one visit; ranks do not change",
+                       "Physical comorbidity and cost of other facilities are missed", "The rates are scaled up or down by the error; the shape is unchanged",
+                       "Coverage of psychosis can exceed 100% (@sec-rq1)", "The gradient could be reversed within a segment", "Mortality is understated and not age-standardised",
+                       "Contact outside claims, for example a home visit, is missed"),
+  check.names = FALSE))
+```
+
+*Note.* PSTV15, national weight. INA-CBG, Indonesian case-based groups. *Source:* this study.

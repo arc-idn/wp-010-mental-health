@@ -1,0 +1,232 @@
+# Appendix {.unnumbered}
+
+## A.1 Companion tables of the figures {#sec-app-companion .unnumbered}
+
+Each table gives the weighted numbers shown in a Results figure, so readers can use the values without reading them from the chart.
+
+```{r}
+#| label: tbl-comp-design
+#| tbl-cap: "Companion of @fig-design: patients served in hospital per year, cohort and regular sample"
+t_comp("design", c(yr = "Year", sample = "Sample", patients = "Patients (weighted)"), digits = c(patients = 0))
+```
+
+```{r}
+#| label: tbl-comp-typology
+#| tbl-cap: "Companion of @fig-typology: weighted hospital visits by type and year"
+t_comp("typology", c(yr = "Year", vtype = "Visit type", visits = "Visits (weighted)"), digits = c(visits = 0))
+```
+
+```{r}
+#| label: tbl-comp-stable
+#| tbl-cap: "Companion of @fig-stable: patients served per year, whole cohort and stable cohort"
+t_comp("stable", c(yr = "Year", series = "Series", patients = "Patients (weighted)"), digits = c(patients = 0))
+```
+
+```{r}
+#| label: tbl-comp-strata-year
+#| tbl-cap: "Companion of @fig-prev and @fig-strata-year: patients served per year by diagnostic group"
+t_comp("strata-year", c(yr = "Year", grp = "Diagnostic group", wt_pts = "Patients (weighted)"), digits = c(wt_pts = 0))
+```
+
+```{r}
+#| label: tbl-comp-ngroups
+#| tbl-cap: "Companion of @fig-ngroups: patients by the number of different mental-disorder groups"
+t_comp("ngroups", c(groups = "Groups per patient", raw = "Patients (sample)", wt = "Patients (weighted)", pct = "%"), digits = c(raw = 0, wt = 0, pct = 1))
+```
+
+```{r}
+#| label: tbl-comp-pyramid
+#| tbl-cap: "Companion of @fig-pyramid: patients by age band and sex"
+t_comp("pyramid", c(band = "Age group", sex_lab = "Sex", patients = "Patients (weighted)"), digits = c(patients = 0))
+```
+
+```{r}
+#| label: tbl-comp-util
+#| tbl-cap: "Companion of @fig-util: weighted visits by level of care and year"
+t_comp("util", c(yr = "Year", level = "Level of care", visits = "Visits (weighted)"), digits = c(visits = 0))
+```
+
+```{r}
+#| label: tbl-comp-fktp
+#| tbl-cap: "Companion of @fig-fktp: weighted primary-care visits by diagnostic group, all years"
+t_comp("fktp", c(grp = "Diagnostic group", wt = "Visits (weighted)"), digits = c(wt = 0))
+```
+
+```{r}
+#| label: tbl-comp-setting
+#| tbl-cap: "Companion of @fig-setting: weighted hospital visits by type of hospital and year"
+t_comp("setting", c(yr = "Year", setting = "Type of hospital", visits = "Visits (weighted)"), digits = c(visits = 0))
+```
+
+```{r}
+#| label: tbl-comp-refrate
+#| tbl-cap: "Companion of @fig-refrate: share of hospital visits referred from primary care"
+t_comp("refrate", c(yr = "Year", pct_via_fktp = "% referred from primary care"), digits = c(pct_via_fktp = 1))
+```
+
+```{r}
+#| label: tbl-comp-refgeo
+#| tbl-cap: "Companion of @fig-refgeo: reach of referral of inpatient episodes"
+t_comp("refgeo", c(reach = "Reach of referral", episodes = "Episodes (sample)", pct = "%"), digits = c(episodes = 0, pct = 1))
+```
+
+```{r}
+#| label: tbl-comp-mfprov
+#| tbl-cap: "Companion of @fig-mfprov: share of members registered in their own district"
+t_comp("mfprov", c(prov_name = "Province", pct_same_kab = "% registered in own district"), digits = c(pct_same_kab = 1))
+```
+
+```{r}
+#| label: tbl-comp-fuh
+#| tbl-cap: "Companion of @fig-fuh: share of discharges with outpatient follow-up"
+t_comp("fuh", c(grp = "Diagnostic group", window = "Window", pct = "% with follow-up"), digits = c(pct = 1))
+```
+
+```{r}
+#| label: tbl-comp-fuh-year
+#| tbl-cap: "Companion of @fig-fuh-year: follow-up within 30 days by year of discharge"
+t_comp("fuh-year", c(yr = "Year", n_disc = "Discharges (sample)", fuh30 = "% within 30 days"), digits = c(n_disc = 0, fuh30 = 1))
+```
+
+```{r}
+#| label: tbl-comp-fuh-readmit
+#| tbl-cap: "Companion of @fig-fuh-readmit: readmission within 90 days by follow-up status"
+t_comp("fuh-readmit", c(grp = "Follow-up status", readmit90_pct = "Readmission within 90 days (%)", n_disc = "Discharges (sample)"), digits = c(readmit90_pct = 1, n_disc = 0))
+```
+
+```{r}
+#| label: tbl-comp-comorbid
+#| tbl-cap: "Companion of @fig-comorbid, panel A: patients with each physical condition"
+t_comp("comorbid", c(komorbid = "Condition", n_pts = "Patients (sample)", pct = "% of patients scanned"), digits = c(n_pts = 0, pct = 1))
+```
+
+```{r}
+#| label: tbl-comp-comocount
+#| tbl-cap: "Companion of @fig-comorbid, panel B: number of physical conditions per patient"
+t_comp("comorbid", c(n_komorbid = "Conditions", n_pts = "Patients (sample)", pct = "% of patients scanned"), digits = c(n_pts = 0, pct = 1), fig = 2)
+```
+
+```{r}
+#| label: tbl-comp-mvp
+#| tbl-cap: "Companion of @fig-mvp: weighted hospital visits of the same patients, mental and physical"
+t_comp("mvp", c(yr = "Year", kind = "Kind of visit", visits = "Visits (weighted)"), digits = c(visits = 0))
+```
+
+```{r}
+#| label: tbl-comp-physchapter
+#| tbl-cap: "Companion of @fig-physchapter: physical-health visits by ICD-10 chapter"
+t_comp("physchapter", c(chap = "ICD-10 chapter of the primary diagnosis", wt = "Visits (weighted)", pct = "%"), digits = c(wt = 0, pct = 1))
+```
+
+```{r}
+#| label: tbl-comp-mort
+#| tbl-cap: "Companion of @fig-mort: weighted deaths in hospital by year"
+t_comp("mort", c(yr = "Year", wt_deaths = "Deaths (weighted)"), digits = c(wt_deaths = 0))
+```
+
+```{r}
+#| label: tbl-comp-cost-trend
+#| tbl-cap: "Companion of @fig-cost-trend: verified amount of hospital claims by year"
+t_comp("cost-trend", c(yr = "Year", n_claims = "Claims (sample)", total_bil_idr = "Total (IDR billion)", mean_cost = "Mean per claim (IDR)", median_cost = "Median per claim (IDR)"),
+       digits = c(n_claims = 0, total_bil_idr = 1, mean_cost = 0, median_cost = 0))
+```
+
+```{r}
+#| label: tbl-comp-ses
+#| tbl-cap: "Companion of @fig-ses: patients ever served per 1,000 members by membership segment"
+t_comp("ses", c(segmen = "Membership segment", pbi = "Group", rate_per1000 = "Per 1,000 members"), digits = c(rate_per1000 = 1))
+```
+
+```{r}
+#| label: tbl-comp-repr
+#| tbl-cap: "Companion of @fig-repr: representation index"
+t_comp("repr", c(char = "Characteristic", level = "Level", Overall = "Patients %", GeneralPop = "General population %", repr = "Representation index"),
+       digits = c(Overall = 1, GeneralPop = 1, repr = 2))
+```
+
+```{r}
+#| label: tbl-comp-rate-prov
+#| tbl-cap: "Companion of @fig-rate-prov: patients ever served per 100,000 members by province"
+t_comp("rate-prov", c(prov_name = "Province", island = "Island", rate_per100k = "Per 100,000 members"), digits = c(rate_per100k = 0))
+```
+
+```{r}
+#| label: tbl-comp-eq-island
+#| tbl-cap: "Companion of @fig-eq-island: visits per patient and share ever admitted, by island"
+t_comp("eq-island", c(island = "Island", n_pts = "Patients (sample)", wt_pts = "Patients (weighted)", mean_visits = "Mean visits per patient", pct_inp = "% ever admitted"),
+       digits = c(n_pts = 0, wt_pts = 0, mean_visits = 0, pct_inp = 1))
+```
+
+## A.2 Tables of detail {#sec-app-detail .unnumbered}
+
+```{r}
+#| label: tbl-prev
+#| tbl-cap: "Patients served per year, sample and weighted, with the change on the year before"
+t_prev()
+```
+
+*Note.* Companion to @fig-incidence and @fig-prev. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+```{r}
+#| label: tbl-fktp-year
+#| tbl-cap: "Primary-care visits by diagnostic group and year"
+t_fktp_year()
+```
+
+*Note.* Companion to @fig-fktp, panel B. The table gives sample and weighted visit counts. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+```{r}
+#| label: tbl-visit-exact
+#| tbl-cap: "Mean visits per patient by diagnostic group, from an earlier calculation and exact"
+t_visit_exact()
+```
+
+*Note.* The earlier means in @tbl-visit-rate are truncated to whole numbers. The exact means average visits per patient in the cohort. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024; this study.
+
+## A.3 Where the exhibits of the earlier edition went {#sec-app-map .unnumbered}
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of the earlier edition and their place in this paper"
+tab(read.csv("data/exhibit_map.csv", stringsAsFactors = FALSE) |>
+      setNames(c("Chunk of edition 1 working file", "Exhibit", "Label in this paper", "Section")))
+```
+
+*Note.* Every exhibit of the earlier edition is kept. The companion tables of figures that the earlier edition printed under each figure are collected in Appendix A.1. *Source:* this study.
+
+## A.4 Code map {#sec-app-codemap .unnumbered}
+
+`r run_info()`
+
+{{< include sections/s_codemap.qmd >}}
+
+## A.5 Revision history {#sec-app-revisions .unnumbered}
+
+```{r}
+#| label: tbl-revisions
+#| tbl-cap: "Revision history"
+tab(data.frame(
+  Edition = c("1", "2", "3", "4", "5"),
+  Date = c("4 June 2026", "19 November 2026", "19 November 2026", "24 November 2026", "26 November 2026"),
+  Changes = c(
+    "First edition (Indonesian and English).",
+    paste("Cleaning and analysis rebuilt in R in the Project Center folder so that the paper renders from the raw sample files and no database step; rewritten as a paper organised by seven research questions, with an abstract, a conceptual framework and hypotheses, data, methods, results, discussion, data still required, answers, a reference list of checked sources, a code map and this history; ARC page style.",
+          "Every exhibit of edition 1 is kept (Appendix A.3).",
+          "Corrections, old to new, in @tbl-changes: (1) cost is the verified amount (FKL48), decision of 7 November 2026; (2) the share of patients with each physical condition has as base the patients whose hospital claims were scanned; (3) the district names of the district table come from a list keyed by the BPS code, whereas the earlier lookup was keyed by the Kemendagri code and named another district for about half of the codes; (4) a diagnosis field that is empty is no condition, which leaves the numbers unchanged.",
+          "Added from the same tables: the regular-sample trend and its ratio to the cohort, the stable-cohort check, the concentration index of the served rate, the exact mean visits per patient and the register of every number in the text.",
+          "The narrative of edition 1 was replaced by text computed from the tables."),
+    "English wording revised throughout for the reader; numbers, findings and exhibits unchanged. The wording pass was checked against the earlier text sentence by sentence, and 37 edits were reverted or rewritten by hand.",
+    "Reader language: builder terms and references to builder appendices removed from the reader's text; no number changed.",
+    "English wording revised throughout under the ARC Editorial Standard (substantive prose edit). Numbers, exhibits and pages unchanged."),
+  check.names = FALSE))
+```
+
+*Source:* this study.
+
+```{r}
+#| label: tbl-changes
+#| tbl-cap: "Numbers that changed between edition 1 and this edition"
+t_changes()
+```
+
+*Note.* Edition 1 values are those printed on 4 June 2026 and recomputed on the billed amount (FKL47) in the parity run; costs in IDR billion unless stated. *Source:* this study.

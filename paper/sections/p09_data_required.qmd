@@ -1,0 +1,11 @@
+# Data still required {#sec-data-required}
+
+**Seven kinds of data missing from claims would turn the descriptions into answers.** Each data type is paired with the hypothesis the data would settle.
+
+1. **A community survey linked to claims** (H1): Linking survey and claims records for the same people would replace the aggregate comparison with the share of people with a disorder who are served.
+2. **Medicine dispensing and prescriptions** (H4, H5): Measuring continuity of antipsychotic and antidepressant treatment, including the proportion of days covered, requires dispensing and prescription records. A patient collecting a medicine without a claim appears disengaged.
+3. **A complete record of deaths and of the age at death** (RQ5): The crude two-year mortality measure includes only deaths known to the scheme. A standardised mortality ratio needs the cause and age of every death and a life table.
+4. **Complete primary-care encounters and a coded referral back from hospital** (H2): Capitation payment leaves a partial record of primary-care visits, and referrals back from hospital lack a code.
+5. **Household income or wealth** (H7): Membership segment serves as a proxy. Linking members to a survey with a wealth index would allow a true concentration index.
+6. **The supply of psychiatrists, psychologists, beds and community services by district** (H3, H7): the low served rate in the east cannot be separated from the absence of services without district supply data.
+7. **A regular-sample extract for 2023 and 2024 and a cohort drawn without a seed year** (RQ1): the cohort trend cannot be corrected. A new draw or full claims would allow reporting the national trend and rate from one source.

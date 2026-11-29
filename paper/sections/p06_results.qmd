@@ -1,0 +1,533 @@
+# Results {#sec-results}
+
+## RQ1: How many people are served and how has the number changed? {#sec-rq1}
+
+### Patients served, new patients and the served rate {#sec-rq1-trend}
+
+**The cohort projection records `r N$prev24$text` patients with a mental disorder served by JKN in 2024, `r N$prev_rate24$text` per 100,000 members, but most of the rise since 2015 reflects how the cohort was drawn.** The weighted number of patients served in a year rises from `r N$prev15$text` in 2015 to `r N$prev22$text` in 2022, then to `r N$prev23$text` in 2023 and `r N$prev24$text` in 2024. The served rate rises from `r N$prev_rate15$text` to `r N$prev_rate24$text` per 100,000 members (@tbl-epi, @fig-epi-rate). New patients per 100,000 members stay between `r N$inc_lo$text` and `r N$inc_hi$text` from 2016 to 2020, then rise to `r N$inc_rate21$text` in 2021 and `r N$inc_rate24$text` in 2024. In 2024, `r N$new_share24$text` of patients served that year are new, a share no disease with a chronic course could reach (@fig-incidence).
+
+```{r}
+#| label: tbl-epi
+#| tbl-cap: "Patients served, new patients and rates per 100,000 JKN members, 2015-2024"
+t_epi()
+```
+
+*Note.* Weighted patients. For 2015*, patients first seen in 2015 include earlier patients, so left censoring overstates new patients in 2015. Rates use approximate year-end JKN membership (BPJS Kesehatan and DJSN). *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024; this study.
+
+```{r}
+#| label: fig-epi-rate
+#| fig-cap: "**The served rate rises sharply from 2022, and the new-patient rate does so in the same years because of sample accrual.** Weighted patients per 100,000 JKN members: new patients and patients served in the year. The shaded band marks the years of sample accrual. Companion: @tbl-epi. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_epi_rate()
+```
+
+**The stable cohort, the patients observed from 2016 to 2023, has a flat number of patients served per year, so the rise of the whole cohort is accrual and not a growing burden.** The stable cohort has `r N$stable_n$text` patients. The weighted count of patients served is `r N$stable17$text` in 2017 and `r N$stable23$text` in 2023, while the whole cohort rises from `r N$prev17$text` to `r N$prev23$text` over the same years (@fig-stable). The regular sample is not affected by the draw and shows a smaller, steadier rise. The weighted number of hospital patients grows from `r N$reg15$text` in 2015 to `r N$reg24$text` in 2024, `r N$reg_fold$text`-fold, with a dip in 2020 (`r N$reg20$text`, `r N$reg20_chg$text` against 2019) consistent with the pandemic (@fig-design). The national trend should therefore come from the regular sample. Cohort figures describe patients in the cohort. The cumulative number of identified patients reaches `r N$cum24$text` by 2024 (@fig-cumulative). The approximate active population is an upper bound because the subtraction covers deaths in hospital only; deaths outside hospital are not recorded.
+
+```{r}
+#| label: fig-stable
+#| fig-cap: "**The stable cohort is flat while the whole cohort grows, so the growth is accrual.** Weighted patients served per year in the whole cohort and in the stable cohort (patients observed from 2016 to 2023). Companion: @tbl-comp-stable. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_stable()
+```
+
+```{r}
+#| label: fig-incidence
+#| fig-cap: "**New patients per year follow the accrual of the sample, not the occurrence of new disease.** Weighted patients with their first mental-health claim in each year (2015 excluded). Companion: @tbl-prev. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_incidence()
+```
+
+```{r}
+#| label: fig-cumulative
+#| fig-cap: "**The cumulative number of identified patients keeps rising, and the active population is smaller.** Cumulative identified patients and the approximate active population (identified patients minus recorded deaths in hospital, an upper bound). Companion: @tbl-epi. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024; this study."
+#| fig-width: 8
+#| fig-height: 5
+f_cumulative()
+```
+
+```{r}
+#| label: fig-prev
+#| fig-cap: "**Patients served per year have risen in every diagnostic group, most in schizophrenia and psychosis, anxiety and stress, and developmental and child disorders.** Panel A: all patients served per year (weighted). Panel B: by diagnostic group. The rise from 2022 is partly accrual (@fig-design). Companions: @tbl-prev and @tbl-comp-strata-year. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 9.5
+f_prev()
+```
+
+### Patients served by diagnostic group in 2024 {#sec-rq1-group}
+
+**Anxiety and stress and schizophrenia and psychosis together make up most of the patients served in 2024.** The weighted counts of patients served in 2024 and the rates per 100,000 members are in @tbl-epi-group. Schizophrenia and psychosis account for `r N$g24_scz$text` patients (`r N$g24_scz_rate$text` per 100,000 members), anxiety and stress for `r N$g24_anx$text` (`r N$g24_anx_rate$text`), developmental and child disorders for `r N$g24_dev$text`, and mood and depression for `r N$g24_mood$text` (`r N$g24_mood_rate$text`). Few patients fall in the substance use group (`r N$g24_sud$text` patients). Substance use disorders may be treated outside JKN claims or coded under other chapters, but the data cannot tell.
+
+```{r}
+#| label: tbl-epi-group
+#| tbl-cap: "Patients served in 2024 by diagnostic group, and rate per 100,000 JKN members"
+t_epi_group()
+```
+
+*Note.* Weighted patients with at least one mental-health claim in 2024, grouped by most severe recorded diagnosis. Rates use 2024 year-end JKN membership. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2024; this study.
+
+### Patients served compared with the prevalence in the community {#sec-rq1-gap}
+
+**Claims record about 1 in 100 people estimated by the national survey to have depression, a very large treatment gap for common disorders (H1).** @tbl-gap compares patients served in 2024 with the 2018 survey prevalence [@riskesdas2019]. For depression, `r N$gap_dep_served$text` patients served in 2024 are `r N$gap_dep_cover$text` of the roughly `r N$gap_dep_cases$text` people aged 15 years and older implied by the survey prevalence of 6.1%. Thus, `r N$gap_dep_gap$text` of the people are not recorded. As expected, the gap exceeds the median of 56.3% in community surveys [@kohn2004] because claims record only care paid for by the scheme. The psychosis comparison does not work: `r N$gap_psy_served$text` patients served in 2024 are `r N$gap_psy_cover$text` of the benchmark of `r N$gap_psy_cases$text` people. Coverage above 100% cannot be real. Three factors explain the excess. The draw inflates the 2024 cohort figure (@sec-data-design), and group F20-F29 includes psychoses beyond the schizophrenia and psychosis covered by the survey question. The survey's household rate must also be converted to a rate per person for the comparison. The survey report does not document the conversion. The depression comparison is the appropriate one to use. The psychosis comparison appears for completeness.
+
+```{r}
+#| label: tbl-gap
+#| tbl-cap: "Treatment gap in 2024: patients served against the prevalence in the community survey of 2018"
+t_gap()
+```
+
+*Note.* Patients served in 2024 (weighted), not cumulative. Depression, people aged 15 years and older, interview-based; psychosis, households with a member with schizophrenia or psychosis (6.7 per 1,000 households in the survey report), converted to about 1.8 per 1,000 people. The population aged 15 years and older is taken as 190 million. *Source:* Riskesdas 2018 (Badan Penelitian dan Pengembangan Kesehatan, 2019); BPJS Kesehatan Sample Data, thematic cohort, 2024.
+
+## RQ2: Who are the patients? {#sec-rq2}
+
+### Patients and the general JKN population {#sec-rq2-profile}
+
+**Patients are more often female, younger, self-paying and living in Java than the general JKN population, and less often centrally subsidised or living in Maluku-Papua.** Women are `r N$fem_pat$text` of patients against `r N$fem_gen$text` of members, people under 18 `r N$u18_pat$text` against `r N$u18_gen$text`, and people aged 60 or older `r N$o60_pat$text` against `r N$o60_gen$text` (@tbl-characteristics). Centrally subsidised members (PBI APBN) are `r N$apbn_pat$text` of patients against `r N$apbn_gen$text` of members. Self-paying informal members (PBPU) are `r N$pbpu_pat$text` against `r N$pbpu_gen$text`. Residents of Java are `r N$java_pat$text` against `r N$java_gen$text`, and residents of Maluku-Papua are `r N$mp_pat$text` against `r N$mp_gen$text`. The weighted share for Maluku-Papua is low partly because the heavily over-sampled region carries a low weight, although the sample count is large (`r N$mp_raw$text` patients).
+
+```{r}
+#| label: tbl-characteristics
+#| tbl-cap: "Characteristics of patients (primary care, hospital, all) and of the general JKN population"
+t_characteristics()
+```
+
+*Note.* Unique patients, weighted, % of the column. Sample numbers: primary care `r N$n1_fktp$text`, hospital `r N$n1_fkrtl$text`, all patients `r N$n1_all$text`, general population `r N$n1_gen$text` members. *Source:* BPJS Kesehatan Sample Data, 2015-2024; the general population is all members of the regular sample.
+
+### Diagnostic groups and co-occurrence {#sec-rq2-groups}
+
+**By most severe diagnosis, schizophrenia and psychosis account for `r N$scz_share$text` of patients, followed by anxiety and stress (`r N$anx_share$text`) and developmental and child disorders (`r N$dev_share$text`).** @tbl-strata and @fig-strata show cumulative groups by most severe diagnosis; @fig-strata-year shows groups by year. Age distinguishes developmental and child disorders from the other groups, with `r N$u10_share$text` of patients younger than 10 years and a median age of `r N$dev_age$text` years. Developmental and child disorders are mainly neurodevelopmental conditions such as autism, hyperactivity and intellectual disability, so community prevalence of depression or psychosis is an inappropriate comparator.
+
+```{r}
+#| label: tbl-strata
+#| tbl-cap: "Patients by diagnostic group (most severe diagnosis recorded)"
+t_strata()
+```
+
+*Note.* Unique patients, cumulative 2015-2024. Patients are assigned to the most severe recorded group using the table order. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+```{r}
+#| label: fig-strata
+#| fig-cap: "**Schizophrenia and psychosis are the largest group by the most severe diagnosis.** Weighted unique patients by diagnostic group, cumulative 2015-2024, with the share of all patients. Companion: @tbl-strata. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_strata()
+```
+
+```{r}
+#| label: fig-strata-year
+#| fig-cap: "**The composition of patients served per year is stable apart from the growth of the whole.** Weighted patients served in the year by diagnostic group (stacked), 2015-2024. The recent years are overstated (@fig-design). Companion: @tbl-comp-strata-year. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_strata_year()
+```
+
+**The most severe diagnosis alone obscures the co-occurrence of more than one kind of mental disorder in `r N$poly_share$text` of patients.** The distribution over the period is `r N$ng1$text` of patients with one diagnostic group, `r N$ng2$text` with two, `r N$ng3$text` with three and `r N$ng4$text` with four or more (@fig-ngroups). The most frequent co-occurring pairs (@fig-heatmap, @tbl-pairs) are bipolar disorder with schizophrenia (`r N$pair_bip_scz$text` of patients with bipolar disorder), substance use with schizophrenia (`r N$pair_sud_scz$text`), depression with schizophrenia (`r N$pair_dep_scz$text`) and depression with anxiety (`r N$pair_dep_anx$text` of patients with depression). The pairs indicate that services cannot be organised around one diagnosis at a time.
+
+```{r}
+#| label: fig-ngroups
+#| fig-cap: "**A sizeable share of patients has more than one kind of mental disorder.** Weighted share of patients by the number of different mental-disorder groups recorded. Companion: @tbl-comp-ngroups. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_ngroups()
+```
+
+```{r}
+#| label: fig-heatmap
+#| fig-cap: "**Disorders co-occur most within the psychoses and between depression and anxiety.** For patients with the row group (weighted), the share who also have the column group at any time; the diagonal is the reference and is not shown. Companion: @tbl-pairs. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 6.5
+f_heatmap()
+```
+
+```{r}
+#| label: tbl-pairs
+#| tbl-cap: "The 20 most frequent pairs of mental-disorder groups in the same patient"
+t_pairs()
+```
+
+*Note.* The share uses unique patients (weighted) with the row group as the denominator. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+### Age and sex {#sec-rq2-age}
+
+**The age distribution is young: the median age of patients is `r N$age_median$text` years, and men outnumber women only among the youngest.** @fig-pyramid shows patients by age band and sex. Median age by diagnostic group ranges from `r N$age_min_grp$text` in developmental and child disorders to `r N$age_max_grp$text` in organic disorders and dementia (@tbl-mort-group).
+
+```{r}
+#| label: fig-pyramid
+#| fig-cap: "**Patients are young, and the bulge in the first age bands is the developmental and child group.** Age and sex structure of patients (weighted); age at the first mental-health claim. Companion: @tbl-comp-pyramid. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5.5
+f_pyramid()
+```
+
+## RQ3: Where and how are patients treated? {#sec-rq3}
+
+### Levels of care and the role of primary care {#sec-rq3-levels}
+
+**Hospital outpatient clinics carry most of the visits (`r N$out_share24$text` in 2024), and primary care is the entry point for only part of the patients (H2).** Of `r N$vis24$text` weighted mental-health visits in 2024, `r N$out24$text` were hospital outpatient visits, `r N$fktp24$text` primary-care visits and `r N$inp24$text` inpatient episodes (@fig-util). Primary care sees mainly schizophrenia and psychosis (`r N$fktp_scz_share$text` of primary-care visits over the period) and anxiety and stress (`r N$fktp_anx_share$text`) (@fig-fktp). Over the period, `r N$cov_both$text` of patients used primary care and hospitals, `r N$cov_hosp$text` used hospitals without a primary-care contact in claims, and `r N$cov_fktp$text` had primary-care contact only (@tbl-coverage). Primary care therefore sees `r N$cov_fktp_any$text` of patients, and `r N$cov_hosp_any$text` reach a hospital at some point.
+
+```{r}
+#| label: fig-util
+#| fig-cap: "**Hospital outpatient care is the largest level of care in every year.** Weighted mental-health visits per year by level of care (primary care, hospital outpatient, hospital inpatient). The recent years are overstated (@fig-design). Companion: @tbl-comp-util. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_util()
+```
+
+```{r}
+#| label: fig-fktp
+#| fig-cap: "**Primary care serves mainly schizophrenia and psychosis and anxiety and stress.** Weighted primary-care visits by diagnostic group: all years (panel A) and per year (panel B). Companions: @tbl-comp-fktp and @tbl-fktp-year. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 9.5
+f_fktp()
+```
+
+```{r}
+#| label: tbl-coverage
+#| tbl-cap: "Patients by the levels of care they used"
+t_coverage()
+```
+
+*Note.* Unique patients, 2015-2024. Hospital only means no primary-care claim, and primary care only means no hospital claim in the cohort file. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+### Intensity of care, length of stay and type of hospital {#sec-rq3-intensity}
+
+**Schizophrenia and psychosis are the most intensive diagnosis: the highest mean number of visits, the highest share ever admitted (`r N$scz_inp$text`) and the longest stays (H3).** The mean number of visits per patient is `r N$visits_scz$text` for schizophrenia and psychosis against `r N$visits_dev$text` for developmental and child disorders and `r N$visits_anx$text` for anxiety and stress (@tbl-visit-rate). Hospital stays average `r N$los_scz$text` days for schizophrenia and psychosis (median `r N$los_scz_med$text`), compared with `r N$los_anx$text` days for anxiety and stress (@tbl-los). Stays are longest in psychiatric hospitals (RSJ), averaging `r N$los_rsj$text` days (median `r N$los_rsj_med$text`) compared with `r N$los_b$text` days in class B general hospitals (@tbl-los-class). Psychiatric hospitals account for `r N$rsj_inp_share$text` of inpatient episodes with a known class.
+
+```{r}
+#| label: tbl-visit-rate
+#| tbl-cap: "Visits per patient by diagnostic group"
+t_visit_rate()
+```
+
+*Note.* Mean visits per patient over 2015-2024 are truncated to whole numbers (exact means in @tbl-visit-exact). *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+```{r}
+#| label: tbl-los
+#| tbl-cap: "Length of inpatient stay by diagnostic group"
+t_los()
+```
+
+*Note.* Length of stay is the discharge date minus the admission date, limited to 0 to 365 days. IQR means interquartile range. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+```{r}
+#| label: tbl-los-class
+#| tbl-cap: "Length of inpatient stay by class of hospital"
+t_los_class()
+```
+
+*Note.* RSJ, psychiatric hospital; IQR, interquartile range. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+**General hospitals deliver `r N$gen_share$text` of hospital visits and psychiatric hospitals `r N$rsj_share$text`, and public facilities `r N$public_share$text`.** The share of visits at psychiatric hospitals is stable in the annual breakdown by hospital type (@fig-setting). Emergency visits are a small share of hospital visits (`r N$igd_lo$text` to `r N$igd_hi$text` by year, @tbl-emergency), and `r N$psy_poli_share$text` of visits at named clinics are at a specific psychiatric clinic.
+
+```{r}
+#| label: fig-setting
+#| fig-cap: "**General hospitals deliver most hospital visits.** Weighted hospital mental-health visits per year by type of hospital. Companion: @tbl-comp-setting. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_setting()
+```
+
+```{r}
+#| label: tbl-emergency
+#| tbl-cap: "Emergency-department visits for a mental disorder per year"
+t_emergency()
+```
+
+*Note.* Emergency visits are an acute event and a proxy for failure of outpatient care. Psychiatric clinics (clinic codes for psychiatry) account for `r N$psy_poli_share$text` of hospital visits with a named clinic. Public facilities account for `r N$own_public$text` of weighted hospital visits and private facilities for `r N$own_private$text`. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+### Referral from primary care and match between residence and facility {#sec-rq3-referral}
+
+**Between 2019 and 2023 `r N$ref_lo$text` to `r N$ref_hi$text` of hospital visits came with a referral from primary care, but psychiatric admissions are mostly referred from other hospitals (`r N$ref_hosp$text`).** The referral link between primary care and hospital is recorded from 2018 (@fig-refrate). The recorded share of hospital visits referred from primary care is `r N$ref19$text` in 2019 and `r N$ref23$text` in 2023. Hospitals are listed as the referring facility for `r N$ref_hosp$text` of inpatient episodes and a *puskesmas* (community health centre) for `r N$ref_pusk$text` (@tbl-referrer). Admission is therefore mostly an escalation within the hospital system. Referrals are local, with `r N$ref_same$text` of referred episodes within the same district and `r N$ref_prov$text` crossing provincial boundaries (@fig-refgeo). Registered primary-care facilities match members' district of residence in `r N$mf_kab$text` of cases and province of residence in `r N$mf_prov$text` (@tbl-mfgeo). The district match is lowest in the provinces shown in @fig-mfprov. Referral back from hospital to primary care is not coded and is not analysed.
+
+```{r}
+#| label: fig-refrate
+#| fig-cap: "**Most hospital visits from 2019 are referred from primary care.** Share of hospital visits with a referral from primary care, 2018-2023 (the years in which the link is recorded). Companion: @tbl-comp-refrate. Source: BPJS Kesehatan Sample Data, thematic cohort, 2018-2023."
+#| fig-width: 8
+#| fig-height: 4.6
+f_refrate()
+```
+
+```{r}
+#| label: tbl-referrer
+#| tbl-cap: "Type of facility that referred inpatient episodes"
+t_referrer()
+```
+
+*Note.* Sample counts of inpatient episodes by the six most frequent types of referring facility. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+```{r}
+#| label: fig-refgeo
+#| fig-cap: "**Referral of inpatient episodes is overwhelmingly within the same district.** Share of referred inpatient episodes by distance between the referring facility and the facility that gave the care. Companion: @tbl-comp-refgeo. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_refgeo()
+```
+
+```{r}
+#| label: tbl-mfgeo
+#| tbl-cap: "Match between the member's residence and the registered facility"
+t_mfgeo()
+```
+
+*Note.* District and province of residence compared with those of the registered primary-care facility for cohort members (`r N$mf_n$text`). *Source:* BPJS Kesehatan Sample Data, thematic cohort.
+
+```{r}
+#| label: fig-mfprov
+#| fig-cap: "**The share of members registered in their own district is lowest in Papua and Papua Barat and in DKI Jakarta.** The 12 provinces with the lowest share of members registered with a primary-care facility in their own district. Companion: @tbl-comp-mfprov. Source: BPJS Kesehatan Sample Data, thematic cohort."
+#| fig-width: 8
+#| fig-height: 5
+f_mfprov()
+```
+
+## RQ4: How continuous is care after discharge? {#sec-rq4}
+
+**Outpatient contact within 30 days follows only `r N$fuh30$text` of psychiatric discharges, and within 7 days `r N$fuh7$text` (H4).** Among `r N$fuh_n$text` discharges, the 30-day contact share is highest for bipolar disorder (`r N$fuh30_bip$text`) and mood and depression (`r N$fuh30_mood$text`), and lowest for organic disorders and dementia (`r N$fuh30_org$text`) and anxiety and stress (`r N$fuh30_anx$text`) (@fig-fuh). The 30-day share has fallen from `r N$fuh_y15$text` in 2015 to `r N$fuh_y23$text` in 2023 and `r N$fuh_y24$text` in 2024 (@fig-fuh-year). The share is almost the same for subsidised (`r N$fuh_pbi$text`) and non-subsidised members (`r N$fuh_non$text`) (@tbl-fuh-seg). The indicator counts only contacts appearing in claims. The analysis applies no national or international standard. The indicator follows the HEDIS definition [@ncqa2024], but the HEDIS benchmarks were set for other health systems.
+
+```{r}
+#| label: fig-fuh
+#| fig-cap: "**Most discharges are not followed by an outpatient contact within 7 days, and a large minority not within 30 days.** Share of discharges with an outpatient mental-health contact within 7 and 30 days by diagnostic group (groups with at least 30 discharges). Companion: @tbl-comp-fuh. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5.5
+f_fuh()
+```
+
+```{r}
+#| label: fig-fuh-year
+#| fig-cap: "**The 30-day follow-up share fell after 2022.** Share of discharges with an outpatient contact within 30 days, by year of discharge (years with at least 20 discharges). Companion: @tbl-comp-fuh-year. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.6
+f_fuh_year()
+```
+
+```{r}
+#| label: tbl-fuh-seg
+#| tbl-cap: "Outpatient follow-up within 30 days by membership segment"
+t_fuh_seg()
+```
+
+*Note.* Sample discharges. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+**Between outpatient visits, care is usually continuous: the median gap is `r N$gap_median$text` days and only `r N$gap_180$text` of intervals are longer than 180 days.** @tbl-gaps gives the two measures of disengagement. In the cohort, psychiatric readmission follows `r N$readmit30$text` of discharges within 30 days and `r N$readmit90$text` within 90 days (@tbl-readmit). The 90-day readmission share is `r N$readm_fu$text` after discharges with a 30-day contact versus `r N$readm_nofu$text` after discharges without one (@fig-fuh-readmit). The difference is large and goes in the direction of H5, but remains an association. Patients who are well enough, supported enough or close enough to attend a clinic differ from patients who do not attend. Claims contain no measure of severity [@marcus2017].
+
+```{r}
+#| label: tbl-gaps
+#| tbl-cap: "Continuity between outpatient visits"
+t_gaps()
+```
+
+*Note.* Unit: intervals between consecutive outpatient visits of the same patient (`r N$gap_n$text`). A gap over 180 days counts as disengagement. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+```{r}
+#| label: tbl-readmit
+#| tbl-cap: "Readmission after psychiatric hospital discharge"
+t_readmit()
+```
+
+*Note.* Unit: discharges (`r N$readmit_n$text`). *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+```{r}
+#| label: fig-fuh-readmit
+#| fig-cap: "**Readmission within 90 days is much less frequent after a discharge with a 30-day outpatient contact, an association that claims cannot explain.** Share of discharges with a psychiatric readmission within 90 days, by whether the discharge had an outpatient contact within 30 days. Companion: @tbl-comp-fuh-readmit. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.8
+f_fuh_readmit()
+```
+
+## RQ5: Physical illness and mortality {#sec-rq5}
+
+### Physical conditions recorded in hospital claims {#sec-rq5-comorbid}
+
+**Respiratory disease, hypertension, stroke and diabetes are the physical conditions most often recorded for patients, and `r N$comorbid_any$text` of the patients whose hospital claims were scanned have at least one of the seven conditions (H6).** Claims record respiratory disease for `r N$co_resp$text`, hypertension for `r N$co_ht$text`, stroke for `r N$co_stroke$text`, diabetes for `r N$co_dm$text`, ischaemic heart disease for `r N$co_ihd$text`, tuberculosis for `r N$co_tb$text` and kidney disease for `r N$co_kid$text`. Among the patients, `r N$co_1$text` have one recorded condition, `r N$co_2$text` two and `r N$co_3$text` three or more (@fig-comorbid). Only hospital claims were searched, so the denominator is the `r N$scanned$text` patients with at least one hospital claim. Patients treated only in primary care are not scanned, so the shares are lower bounds. The seven conditions are known to be more frequent in people with severe mental illness than in the general population [@dehert2011].
+
+```{r}
+#| label: fig-comorbid
+#| fig-cap: "**A large share of patients has at least one of seven physical conditions recorded in hospital.** Panel A: share of patients with each condition. Panel B: number of conditions per patient. The base is the patients with at least one hospital claim; the conditions are looked up in the admission diagnosis of all their hospital claims. Companions: @tbl-comp-comorbid and @tbl-comp-comocount. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 8.5
+f_comorbid()
+```
+
+### Mental and physical care in the same patients {#sec-rq5-physical}
+
+**Physical-health visits equal `r N$phys_vis_ratio$text` of mental-health visits in 2024, and physical-health claims cost `r N$phys_ratio$text` times as much as mental-health claims in the same patients (H6).** At least one physical-health hospital visit is recorded for `r N$phys_pts$text` of patients (`r N$phys_pts_n$text` of `r N$phys_pts_base$text`, @fig-mvp). The visits are for contacts coded as health-service contact (Z, `r N$ch_z$text`), diseases of the nervous system and senses (`r N$ch_g$text`), cardiovascular disease (`r N$ch_i$text`) and musculoskeletal disease and injury (`r N$ch_m$text`) (@fig-physchapter). For the same patients, the verified amount is IDR `r N$cost_phys$text` billion for physical-health claims versus IDR `r N$cost_ment$text` billion for mental-health claims (@tbl-cost-split). The most common physical diagnoses include sciatica, epilepsy, diabetes, chronic renal failure and hypertensive heart disease (@tbl-phys-dx). Some physical-health visits are coded Z, follow-up (`r N$ch_z$text`). Some Z-coded visits may be mis-coded control visits for the mental disorder. Diagnoses with a blank code are excluded. Integrated care is therefore not an extra for these patients, because physical-health care accounts for much of the spending on these patients.
+
+```{r}
+#| label: fig-mvp
+#| fig-cap: "**Physical-health visits of mental-health patients are a large share of their hospital use.** Weighted hospital visits per year of the same patients, for a mental-health reason and for any other reason. Companion: @tbl-comp-mvp. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_mvp()
+```
+
+```{r}
+#| label: fig-physchapter
+#| fig-cap: "**Physical-health visits fall mainly under health-service contact, nervous-system, cardiovascular and musculoskeletal diagnoses.** Share of weighted physical-health visits of mental-health patients by ICD-10 chapter of the primary diagnosis (the chapter 'Other' is not shown). Companion: @tbl-comp-physchapter. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_physchapter()
+```
+
+```{r}
+#| label: tbl-cost-split
+#| tbl-cap: "Verified hospital cost of mental-health and physical-health care in the same patients"
+t_cost_split()
+```
+
+*Note.* Hospital claims of the cohort patients, 2015-2024, weighted; verified amount (FKL48). *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024; this study.
+
+```{r}
+#| label: tbl-phys-dx
+#| tbl-cap: "The 8 most frequent physical diagnoses in the physical-health visits of mental-health patients"
+t_phys_dx()
+```
+
+*Note.* Table unit: physical-health visits excluding Z codes. ICD-10 descriptions are truncated to 40 characters. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+### Mortality {#sec-rq5-mortality}
+
+**The data record `r N$mort_sample$text` deaths in 2023 and 2024, a crude two-year mortality of `r N$mort_crude$text`. Two-year mortality is highest in patients with organic disorders and dementia, the oldest group.** The membership file records year of death only for 2023 and 2024, with `r N$mort_n$text` sample deaths among `r N$n_cohort$text` cohort patients (`r N$mort_wt$text` weighted deaths). Two-year mortality is `r N$mg_org$text` per 1,000 for organic disorders and dementia (median age `r N$mg_org_age$text`), compared with `r N$mg_lo$text` to `r N$mg_hi$text` per 1,000 for other groups (@tbl-mort-group). The mortality rates are not age-standardised. The high figure for organic disorders and dementia reflects age, not disorder severity. Hospital claims record `r N$inhosp_2023$text` deaths in hospital in 2023 and `r N$inhosp_2024$text` in 2024 (@fig-mort). Mortality is expected to be higher than in the general population. A meta-analysis of cohorts found a relative risk of 2.22 for all-cause mortality in mental disorders, with a median of 10 years of life lost [@walker2015; @chesney2014]. The data lack the general-population life table and ages at death, so the claims cannot yield a standardised mortality ratio.
+
+```{r}
+#| label: tbl-mort-group
+#| tbl-cap: "Two-year mortality (2023-2024) by diagnostic group, with the median age of the group"
+t_mort_group()
+```
+
+*Note.* Deaths recorded in the membership file in 2023 and 2024, weighted; per 1,000 patients of the group over two years, not an annual rate and not age-standardised. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+```{r}
+#| label: fig-mort
+#| fig-cap: "**Deaths in hospital are recorded for only three years in the file.** Weighted deaths in hospital (discharge status death) by year; the years without a bar have no recorded deaths in the file. Companion: @tbl-comp-mort. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.4
+f_mort()
+```
+
+## RQ6: Cost to the scheme {#sec-rq6}
+
+**Hospital claims for mental disorders cost the scheme IDR `r N$cost_total$text` billion over 2015-2024, with the cost per year rising from IDR `r N$cost15$text` billion in 2015 to IDR `r N$cost24$text` billion in 2024.** The weighted verified amount of hospital claims for mental-health visits appears in @fig-cost-trend. The mean per claim is `r N$mean_cost24$text` rupiah in 2024. The increase tracks the number of claims and sample accrual (@fig-design), so the trend cannot establish growth in average cost per patient. Primary-care capitation is not included.
+
+```{r}
+#| label: fig-cost-trend
+#| fig-cap: "**Hospital claims cost grows with the number of claims.** Verified amount (FKL48) of weighted hospital claims of mental-health visits per year, IDR billion. Companion: @tbl-comp-cost-trend. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_cost_trend()
+```
+
+**Schizophrenia and psychosis account for `r N$cost_scz_share$text` of the cost, inpatient care for `r N$cost_inp_share$text`, and the 1% of patients with the highest cost for `r N$pareto_1$text` (H3).** @tbl-cost-group shows cost by diagnostic group for outpatient and inpatient claims. Schizophrenia and psychosis cost IDR `r N$cost_scz$text` billion, including IDR `r N$cost_scz_inp$text` billion for inpatient care. Developmental and child disorders cost IDR `r N$cost_dev$text` billion, almost all as outpatient claims. Costs are concentrated among few patients, with the highest-cost 1%, 5%, 10% and 20% accounting for `r N$pareto_1$text`, `r N$pareto_5$text`, `r N$pareto_10$text` and `r N$pareto_20$text` of the total (@tbl-pareto). The INA-CBG groups with the highest total (@tbl-cbg) are minor chronic disease (`r N$cbg_chronic$text` claims, IDR `r N$cbg_chronic_cost$text` billion) and rehabilitation procedures (IDR `r N$cbg_rehab_cost$text` billion). The groups with the highest cost per claim are mild schizophrenia (`r N$cbg_scz_mean$text` rupiah) and mild bipolar disorder (`r N$cbg_bip_mean$text` rupiah); both groups are inpatient groups.
+
+```{r}
+#| label: tbl-cost-group
+#| tbl-cap: "Verified cost of hospital claims by diagnostic group and setting"
+t_cost_group()
+```
+
+*Note.* Weighted verified amount (FKL48), 2015-2024. Claim counts are sample counts. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024; this study.
+
+```{r}
+#| label: tbl-pareto
+#| tbl-cap: "Concentration of cost among patients"
+t_pareto()
+```
+
+*Note.* Share of total hospital cost for mental-health claims (IDR `r N$cost_total$text` billion, cumulative) attributable to the highest-cost patients. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024; this study.
+
+```{r}
+#| label: tbl-cbg
+#| tbl-cap: "The 15 INA-CBG groups with the most claims"
+t_cbg()
+```
+
+*Note.* Sample claims and weighted totals in IDR billion. INA-CBG means Indonesian case-based groups. *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024; this study.
+
+## RQ7: Inequality of access {#sec-rq7}
+
+### By membership segment {#sec-rq7-segment}
+
+**Patients are served at a rate of `r N$ses_pbpu$text` per 1,000 self-paying members and `r N$ses_apbn$text` per 1,000 centrally subsidised members, a rate `r N$ses_ratio$text` times lower, in the pattern of the inverse care law (H7).** The served rate is lowest among centrally subsidised members, followed in order by regionally subsidised members (`r N$ses_apbd$text` per 1,000), wage earners (`r N$ses_ppu$text`) and non-workers (`r N$ses_bp$text`), and highest among self-paying members (@fig-ses). The representation index is `r N$ri_apbn$text` for centrally subsidised members and `r N$ri_pbpu$text` for self-paying members (@fig-repr). The regular sample gives the same order, with `r N$reg_ses_pbpu$text` per 1,000 self-paying members and `r N$reg_ses_apbn$text` among centrally subsidised members. The served rate ordered by segment has a concentration index of `r N$ci_served$text`, indicating a pro-rich concentration, although the segment is a proxy for income. Once in care, subsidised patients have slightly fewer visits per patient than non-subsidised patients (`r N$eq_pbi_visits$text` versus `r N$eq_non_visits$text`) but are admitted more often (`r N$eq_pbi_inp$text` versus `r N$eq_non_inp$text`) (@tbl-eq-seg). Access, not use once in care, is where the inequality lies.
+
+```{r}
+#| label: fig-ses
+#| fig-cap: "**Self-paying members are served at several times the rate of centrally subsidised members.** Patients ever served per 1,000 members of each membership segment. Companion: @tbl-comp-ses. Source: BPJS Kesehatan Sample Data, thematic cohort and regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.4
+f_ses()
+```
+
+```{r}
+#| label: fig-repr
+#| fig-cap: "**Patients over-represent women, children, self-paying members, class I and Java, and under-represent centrally subsidised members, older people and Maluku-Papua.** Representation index: the share among patients divided by the share in the general JKN population; the dashed line at 1 is parity. Companion: @tbl-comp-repr. Source: BPJS Kesehatan Sample Data, thematic cohort and regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 7
+f_repr()
+```
+
+```{r}
+#| label: tbl-eq-seg
+#| tbl-cap: "Use of services by subsidised and non-subsidised patients"
+t_eq_seg()
+```
+
+*Note.* Unique patients. For PBI members, the government pays the contributions. Mean visits per patient are truncated to whole numbers (@tbl-visit-rate). *Source:* BPJS Kesehatan Sample Data, thematic cohort, 2015-2024.
+
+```{r}
+#| label: tbl-chisq
+#| tbl-cap: "Difference in distribution between patients and the general JKN population"
+t_chisq()
+```
+
+*Note.* Chi-square test on sample counts; with samples of this size every difference is significant (p < 0.001), so Cramér's V, the effect size, is reported. *Source:* BPJS Kesehatan Sample Data, thematic cohort and regular sample, 2015-2024.
+
+### By island, province and district {#sec-rq7-geography}
+
+**Served rates are `r N$island_fold$text` times lower in Maluku-Papua than in Java, and the range between provinces is about `r N$prov_fold$text`-fold.** Patients ever served per 100,000 members are `r N$isl_kal$text` in Kalimantan, `r N$isl_java$text` in Java and `r N$isl_mp$text` in Maluku-Papua (@fig-geo-island, @tbl-island). The highest provincial rates are in DI Yogyakarta (`r N$prov_yogya$text`), DKI Jakarta (`r N$prov_dki$text`) and Bali (`r N$prov_bali$text`), and the lowest in Papua and the provinces of the east (@fig-rate-prov, @tbl-prov-top). Patients use care more intensively in Java (`r N$eq_java$text` visits per patient) than in Maluku-Papua (`r N$eq_mp$text`) (@fig-eq-island). The district ranking (@tbl-district) covers districts with enough sampled members. Rates are cumulative patients ever served per member and cannot be compared with the annual national rate in @sec-rq1.
+
+```{r}
+#| label: fig-geo-island
+#| fig-cap: "**Maluku-Papua has a served rate far below that of the other islands.** Patients ever served per 100,000 JKN members by island (cohort patients over the members of the regular sample). Companion: @tbl-island. Source: BPJS Kesehatan Sample Data, thematic cohort and regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_geo_island()
+```
+
+```{r}
+#| label: tbl-island
+#| tbl-cap: "Patients and served rate by island"
+t_island()
+```
+
+*Note.* Weighted patients and weighted members of the regular sample; rates are patients ever served per 100,000 members. *Source:* BPJS Kesehatan Sample Data, thematic cohort and regular sample, 2015-2024.
+
+```{r}
+#| label: fig-rate-prov
+#| fig-cap: "**Served rates differ many-fold between provinces.** Patients ever served per 100,000 JKN members by province, coloured by island. Companion: @tbl-comp-rate-prov. Source: BPJS Kesehatan Sample Data, thematic cohort and regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 8.5
+f_rate_prov()
+```
+
+```{r}
+#| label: tbl-prov-top
+#| tbl-cap: "The 12 provinces with the highest served rate"
+t_prov_top()
+```
+
+*Note.* Patients ever served per 100,000 members of the province. *Source:* BPJS Kesehatan Sample Data, thematic cohort and regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-district
+#| tbl-cap: "The 20 districts with the highest served rate"
+t_district()
+```
+
+*Note.* Districts shown have at least 50 sampled members. Names come from BPS codes. Patients ever served per 100,000 members of the district. *Source:* BPJS Kesehatan Sample Data, thematic cohort and regular sample, 2015-2024; BPS-keyed district list.
+
+```{r}
+#| label: fig-eq-island
+#| fig-cap: "**Patients in Java use more visits than patients in Maluku-Papua.** Mean number of visits per patient by island (whole numbers, see Methods). Companion: @tbl-comp-eq-island. Source: BPJS Kesehatan Sample Data, thematic cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4.2
+f_eq_island()
+```

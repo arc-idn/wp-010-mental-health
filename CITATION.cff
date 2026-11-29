@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Mental disorders in Indonesia’s National Health Insurance, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/10/"
+repository-code: "https://github.com/arc-idn/wp-010-mental-health"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Mental Health"
+abstract: "Mental disorders cause 4.9% of the world’s disability-adjusted life years. Indonesia’s 2018 national survey found depression in 6.1% of people aged 15 years and older and schizophrenia or psychosis in 6.7 per 1,000 households. The national health insurance scheme, Jaminan Kesehatan Nasional (JKN), pays for most mental-health services. Little is known from JKN claims about how many people with a mental disorder the scheme serves, the profile of the patients, treatment settings, care after hospital discharge, costs and differences in access between members. The paper describes mental disorders in JKN claims from 2015 to 2024. Seven questions cover the number of patients served over time, patient characteristics, the care pathway, continuity after discharge, physical illness and mortality, cost, and inequality."
+keywords:
+  - "JKN Services"
+  - "served prevalence"
+  - "FKTP FKRTL"
+  - "cascade"
+  - "equity"
+preferred-citation:
+  type: report
+  title: "Mental disorders in Indonesia’s National Health Insurance, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Mental Health"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "10"
+  volume: 1
+  issue: "2"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/10/"
+  license: CC-BY-4.0

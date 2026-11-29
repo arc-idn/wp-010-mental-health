@@ -1,0 +1,76 @@
+{
+"paper": 10,
+"figures": 33,
+"figure_edits": {
+"26": [
+[
+"'url(#cpMzguNDZ8NTU4LjA3fDUuOTh8Mjk1LjI1)'>\n<rect x='38.46' y='5.98' width='519.61' height='289.27' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />\n",
+"<rect x='451.66' y='93.20' width='34.09' height='202.04' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #6B7280;' ",
+"",
+512
+],
+[
+"ct x='500.36' y='36.97' width='34.09' height='258.28' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #6B7280;' />\n",
+"<text x='468.71' y='90.15' text-anchor='middle' style='font-size: 8.54px;fill: #1D2B36; font-family: \"Arial\";' textLength='21.38px' lengthAdjust='spacingAndGlyp",
+"",
+512
+],
+[
+"98 ' style='stroke-width: 0.64; stroke-linecap: butt;' />\n<polyline points='38.46,295.25 558.07,295.25 ' style='stroke-width: 0.75; stroke-linecap: square;' />\n",
+"<polyline points='468.71,298.24 468.71,295.25 ' style='stroke-width: 0.64; stroke-linecap: butt;' />\n<polyline points='517.40,298.24 517.40,295.25 ' style='stro",
+"",
+256
+],
+[
+".25 ' style='stroke-width: 0.64; stroke-linecap: butt;' />\n<polyline points='517.40,298.24 517.40,295.25 ' style='stroke-width: 0.64; stroke-linecap: butt;' />\n",
+"<text x='468.71' y='308.50' text-anchor='middle' style='font-size: 11.00px; font-family: \"Arial\";' textLength='14.34px' lengthAdjust='spacingAndGlyphs'>'23</tex",
+"",
+512
+]
+]
+},
+"text_edits": [
+[
+"hs in hospital (discharge status death) by year;",
+" the years without a bar have no recorded deaths",
+" the 2015 value rests on fewer than 10 deaths and is not shown, and",
+128
+],
+[
+"hs in hospital (discharge status death) by year;",
+" the years without a bar have no recorded deaths",
+" the 2015 value rests on fewer than 10 deaths and is not shown, and",
+128
+],
+[
+"a>: patients served per year by diagnostic group",
+"\n</figcaption>\n<div aria-describedby=\"tbl-comp-s",
+". Counts under 10 are shown as <10 and values derived from them as n<10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"</td>\n</tr>\n<tr class=\"even\">\n<td style=\"text-align: right;\">2022</td>\n<td style=\"text-align: left;\">Substance use (F10-19)</td>\n<td style=\"text-align: right;\">",
+"</td>\n</tr>\n<tr class=\"odd\">\n<td style=\"text-align: right;\">2022</td>\n<td style=\"text-align: left;\">Mood and depression (F30, F32-39)</td>\n<td style=\"text-align",
+"withheld",
+128
+],
+[
+"eft;\">Other</td>\n<td style=\"text-align: right;\">",
+"</td>\n</tr>\n<tr class=\"odd\">\n<td style=\"text-ali",
+"&lt;10",
+128
+],
+[
+"gure 26</a>: weighted deaths in hospital by year",
+"\n</figcaption>\n<div aria-describedby=\"tbl-comp-m",
+". Counts under 10 are shown as <10 and values derived from them as n<10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"ight;\">2015</td>\n<td style=\"text-align: right;\">",
+"</td>\n</tr>\n<tr class=\"even\">\n<td style=\"text-al",
+"&lt;10",
+128
+]
+]
+}

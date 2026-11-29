@@ -1,0 +1,37 @@
+{
+ "tree": [
+  [
+   "code/R/01_clean.R",
+   "6  Member",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/R/02_tables.R",
+   "3 follow-up after discharge",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/R/02_tables.R",
+   "4 readmission",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "code/R/arc_equity.R",
+   "5 contact",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p10_appendix.qmd",
+   "1 was",
+   "revision history: 'The narrative of edition 1 was replaced', an edition number, not a count"
+  ]
+ ],
+ "render": [
+  [
+   "text",
+   "1 was",
+   "r in the text. The narrative of edition",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ]
+ ]
+}

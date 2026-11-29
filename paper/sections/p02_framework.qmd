@@ -1,0 +1,35 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+A person with a mental disorder appears in claims only when the person uses a covered service and a facility codes the service (@fig-framework). The claims therefore reflect four things: how many people with a disorder reach a JKN-covered service, which services the people use, how facilities code and bill the services, and what lies outside claims altogether. The hypotheses state what claims should show if the pathway in @sec-intro holds, and @tbl-hypotheses identifies the relevant claims measures for each hypothesis. The hypotheses were written to organise the analysis after the first cohort tables were produced. The hypotheses are not pre-registered, and the analysis tests each through description without estimation.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**Conceptual framework: the care pathway of a person with a mental disorder in JKN, what claims record at each step and what lies outside claims.** The diagram is conceptual and no arrow was estimated. The upper row is the care pathway, the dashed lines lead to what claims record at each step, and the hypotheses H1 to H7 above each step are stated in @tbl-hypotheses. Sources: Riskesdas 2018; Minas and Diatri (2008); framework developed for this paper."
+#| fig-width: 8
+#| fig-height: 5
+f_framework()
+```
+
+The first hypothesis concerns how many people with a mental disorder appear in claims. If the national survey reflects the community burden, claims should record only a small share of common disorders such as depression, as in the treatment-gap literature, and a larger share of chronic psychotic disorders, for which care is more often organised around a hospital (H1) [@kohn2004; @wang2007]. Two hypotheses concern the care pathway. Hospital outpatient clinics are expected to be the main entry to treatment and primary care a minor one (H2), while chronic psychotic disorders are expected to account for most visits, inpatient days and cost, with the longest stays in psychiatric hospitals (H3). Two concern continuity: that outpatient contact after discharge is incomplete (H4), and that patients with an outpatient contact have fewer readmissions, an association reported in other health systems [@marcus2017] that claims data cannot show to be causal (H5). The sixth hypothesis is that physical illness is common in people with mental disorders, as in other countries [@dehert2011; @walker2015], and that physical care for patients with mental disorders costs the scheme more than mental-health care (H6). The seventh hypothesis is that access follows the inverse care law, with care less available where need is greater [@hart1971; @lund2018], so lower served rates are expected among centrally subsidised members and in the eastern islands (H7).
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, the pathway step each concerns, what claims should show and the data still required"
+tab(data.frame(
+  Hypothesis = paste0("H", 1:7),
+  `What claims should show` = c(
+    "Patients served in a year are a small fraction of the community prevalence of depression and a larger fraction of chronic psychosis",
+    "Most patients are seen in hospital outpatient clinics; few are treated in primary care only and many have no primary-care contact",
+    "Schizophrenia and psychosis account for most visits, inpatient days and cost; stays are longest in psychiatric hospitals",
+    "A substantial share of discharges has no outpatient contact within 30 days",
+    "Readmission within 90 days is lower after a discharge with a 30-day outpatient contact (association only)",
+    "Physical conditions are recorded for a sizeable share of patients and physical-health claims cost more than mental-health claims",
+    "Served rates are lower among centrally subsidised members and in Maluku-Papua than in other groups and regions"),
+  `Research question` = c("RQ1", "RQ3", "RQ3, RQ6", "RQ4", "RQ4", "RQ5", "RQ7"),
+  `Data still required` = c("Community survey linked to claims", "Complete primary-care encounters and referral codes", "Bed-days and psychiatric-hospital registers",
+    "Dispensing, community and home visits, contacts outside claims", "Severity, social support and confounders; linkage over time", "All primary-care and non-JKN physical care",
+    "Household income; psychiatrists and beds by district"),
+  check.names = FALSE))
+```
+
+*Note.* FKTP, primary-care facility; FKRTL, referral facility (hospital); RSJ, psychiatric hospital. *Source:* framework developed for this paper from the sources cited in the text.

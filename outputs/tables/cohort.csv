@@ -1,0 +1,6 @@
+"Stage","Patients (raw sample)"
+"Members of the thematic cohort (sampled)",136769
+"Patients with >=1 hospital claim (any cause)",115531
+"Patients with >=1 F-coded hospital claim",102812
+"Patients with >=1 F-coded primary-care claim",92643
+"Analysis cohort: >=1 F-coded claim (primary care or hospital)",122372
